@@ -1,4 +1,13 @@
 <!doctype html>
+<!--
+  Vorlage für den Web-Build (expo export nimmt public/index.html statt der Expo-Vorlage). Seit 03.12.2026 mit Startbild:
+  Bis das App-Skript geladen und ausgeführt ist (mit 4G und Mittelklasse-Handy etwa 4 s), zeigte die Seite eine leere weiße
+  Fläche – im Dunkelmodus ein greller Blitz. Jetzt erscheint sofort Symbol, Name und „Wird geladen …“ in den Farben von
+  src/ui/palette.ts (hell: bg/text/textLeise/primaer, dunkel ebenso). React ersetzt den Inhalt von #root beim ersten Zeichnen.
+  Nur Inline-CSS, kein Skript (CSP: script-src 'self', style-src 'unsafe-inline'). scripts/pwa.js ergänzt Kopfzeilen
+  (CSP, Manifest, start.js) per Textersetzung am charset-Meta, am viewport-Inhalt und am Ende des Titels: diese drei Zeilen
+  im Kopf unverändert lassen und in Kommentaren nicht wörtlich wiederholen (pwa.js ersetzt das erste Vorkommen).
+-->
 <html lang="de">
   <head>
     <meta charset="utf-8" />
@@ -9,8 +18,8 @@
     <script id="hofdeele-start" src="/start.js"></script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <meta name="theme-color" content="#F5F2EC" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EFF1EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141A14" media="(prefers-color-scheme: dark)" />
     <meta name="referrer" content="no-referrer" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -35,13 +44,35 @@
         flex: 1;
       }
     </style>
+    <style id="hofdeele-startbild-stil">
+      :root { color-scheme: light dark; --bg: #EFF1EA; --text: #1D2A1E; --leise: #56645A; --primaer: #2E5E3C; --spur: #E3E8DC; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #141A14; --text: #F0F2EA; --leise: #A6B0A3; --primaer: #8CCB9A; --spur: #2D382D; } }
+      html, body { margin: 0; background: var(--bg); }
+      .startbild { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px;
+        color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align: center; }
+      .startbild img { width: 88px; height: 88px; border-radius: 20px; }
+      .startbild .name { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin: 6px 0 0; }
+      .startbild .laden { font-size: 15px; color: var(--leise); margin: 0; }
+      .startbild .spur { width: 120px; height: 3px; border-radius: 3px; background: var(--spur); overflow: hidden; margin-top: 6px; }
+      .startbild .spur span { display: block; width: 40%; height: 100%; border-radius: 3px; background: var(--primaer); animation: hofdeele-laden 1.2s ease-in-out infinite; }
+      @keyframes hofdeele-laden { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .startbild .spur span { animation: none; width: 100%; opacity: 0.5; } }
+      @media (forced-colors: active) { .startbild .spur span { background: Highlight; } }
+      noscript p { color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 24px; margin: 0; }
+    </style>
   <link rel="icon" href="/favicon.ico"/></head>
 
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-fc1f159dda038249302a66140e8068f8.js" defer></script>
+    <noscript><p>Hofdeele braucht JavaScript. Bitte schalten Sie JavaScript in Ihrem Browser ein und laden Sie die Seite neu.</p></noscript>
+    <!-- #root: React ersetzt das Startbild beim ersten Zeichnen -->
+    <div id="root">
+      <div class="startbild" id="hofdeele-startbild" role="status" aria-live="polite">
+        <img src="/icons/icon-192.png" alt="" width="88" height="88" />
+        <p class="name">Hofdeele</p>
+        <p class="laden">Wird geladen …</p>
+        <div class="spur" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/_expo/static/js/web/__common-428f4453f7df8b7c554ecdb377976619.js" defer></script><script src="/_expo/static/js/web/entry-0c905b615a3aa8e8f93497085ba66ef7.js" defer></script>
 </body>
 </html>
