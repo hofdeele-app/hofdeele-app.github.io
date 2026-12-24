@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return n}});var t=r(d[0]);function n(){const{seite:n}=(0,r(d[1]).useLocalSearchParams)();return(0,t.jsx)(r(d[1]).Redirect,{href:{pathname:'/hilfe',params:{um:'app',kategorie:'rueckmeldung',seite:n??''}}})}},854,[6,1114]);
