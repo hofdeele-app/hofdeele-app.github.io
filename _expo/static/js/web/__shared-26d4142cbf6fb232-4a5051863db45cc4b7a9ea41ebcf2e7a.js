@@ -1,0 +1,2 @@
+__d(function(g,r,i,_a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.notdienste=function(n,l){return n.filter(n=>n.telefon&&(n.gewerke.includes(l)||n.gewerke.includes('Allgemein'))).sort((n,l)=>('eigener'===n.quelle?0:1)-('eigener'===l.quelle?0:1)).slice(0,2)}},1566,[]);
+(function(){var s=typeof document!=="undefined"&&document.currentScript;if(s&&s.namespaceURI==="http://www.w3.org/1999/xhtml"&&s.tagName==="SCRIPT"&&typeof s.src==="string"&&s.src){var k="__expo_chunk_completion__";(globalThis[k]||(globalThis[k]=new Set())).add(s.src);}})();
