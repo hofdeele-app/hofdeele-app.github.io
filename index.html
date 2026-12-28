@@ -15,7 +15,8 @@
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <title>Hofdeele</title>
-    <script id="hofdeele-start" src="/start.js"></script>
+    <meta name="hofdeele-build" content="2da816f45314f932" />
+    <script id="hofdeele-start" src="/start-865f4f76d7ad2a16462335c69f07a9d8.js" defer></script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="theme-color" content="#F8FAF6" media="(prefers-color-scheme: light)" />
@@ -55,6 +56,11 @@
       .startbild img { width: 88px; height: 88px; border-radius: 20px; }
       .startbild .name { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin: 6px 0 0; }
       .startbild .laden { font-size: 15px; color: var(--leise); margin: 0; }
+      /* Hängt auch das Startskript (Wechsel ohne Netz), sagt die Seite es selbst: ohne Skript, erst nach 12 s sichtbar und bedienbar */
+      .startbild .warten { visibility: hidden; animation: hofdeele-warten 1ms linear 12s forwards; font-size: 15px; line-height: 1.45; color: var(--leise); max-width: 340px; }
+      .startbild .warten p { margin: 0 0 14px; }
+      .startbild .warten a { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font-size: 17px; font-weight: 700; background: var(--primaer); color: var(--bg); text-decoration: none; }
+      @keyframes hofdeele-warten { to { visibility: visible; } }
       .startbild .spur { width: 120px; height: 3px; border-radius: 3px; background: var(--spur); overflow: hidden; margin-top: 6px; }
       .startbild .spur span { display: block; width: 40%; height: 100%; border-radius: 3px; background: var(--primaer); animation: hofdeele-laden 1.2s ease-in-out infinite; }
       @keyframes hofdeele-laden { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
@@ -73,8 +79,12 @@
         <p class="name">Hofdeele</p>
         <p class="laden">Wird geladen …</p>
         <div class="spur" aria-hidden="true"><span></span></div>
+        <div class="warten">
+          <p>Das dauert länger als sonst. Bitte prüfen Sie Ihre Internetverbindung. Hilft neu laden nicht, schließen Sie alle Fenster von Hofdeele und öffnen Sie es noch einmal.</p>
+          <a href="">Erneut versuchen</a>
+        </div>
       </div>
     </div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/_expo/static/js/web/entry-f07244c13c3b7e018f13d95d37370a62.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/_expo/static/js/web/entry-89218e028526d44529680c0805e4f474.js" defer></script>
 </body>
 </html>
